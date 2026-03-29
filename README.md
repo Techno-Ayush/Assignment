@@ -28,7 +28,7 @@ npm run dev
 ```
 
 Backend runs on:
-- `http://localhost:4000`
+- [http://localhost:4000](http://localhost:4000)
 
 Backend needs a working MongoDB connection from `.env`.
 
@@ -52,7 +52,7 @@ npm run dev
 ```
 
 Frontend runs on:
-- `http://localhost:5173`
+- [http://localhost:5173](http://localhost:5173)
 
 You can test the project in two ways:
 - open the frontend and use register, login, and task features from browser
