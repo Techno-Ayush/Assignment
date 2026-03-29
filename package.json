@@ -1,0 +1,8 @@
+{
+  "name": "assignment",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  }
+}

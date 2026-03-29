@@ -6,7 +6,7 @@ const connectDB=require("./db/db")
 
 connectDB()
 
-const PORT= 4000
+const PORT=process.env.PORT || 4000
 
 app.listen(PORT,()=>{
     console.log(`Connected to server ${PORT}`)

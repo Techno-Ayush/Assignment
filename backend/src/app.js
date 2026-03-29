@@ -2,6 +2,7 @@ const express=require("express")
 const cookieParser=require("cookie-parser")
 const cors=require("cors")
 const path=require("path")
+const fs=require("fs")
 
 const authRoutes=require("./routes/auth.routes")
 const taskRoutes=require("./routes/task.routes")
@@ -59,6 +60,16 @@ app.use("/api/v1",authRateLimit,authRoutes)
 app.use("/api",authRateLimit,authRoutes)
 app.use("/api/v1/tasks",taskRoutes)
 app.use("/api/tasks",taskRoutes)
+
+const frontendDistPath=path.join(__dirname,"..","..","frontend","dist")
+
+if(fs.existsSync(frontendDistPath)){
+    app.use(express.static(frontendDistPath))
+
+    app.get(/^(?!\/api|\/health|\/postman).*/, (req,res)=>{
+        res.sendFile(path.join(frontendDistPath,"index.html"))
+    })
+}
 
 app.use((req,res)=>{
     res.status(404).json({
